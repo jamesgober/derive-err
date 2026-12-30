@@ -8,7 +8,9 @@
 #[test]
 fn test_compile_errors_name_the_problem_and_the_fix() {
     if std::env::var_os("DERIVE_ERR_UI").is_none() {
-        eprintln!("skipped: set DERIVE_ERR_UI=1 on the pinned toolchain to run the compile-fail tests");
+        eprintln!(
+            "skipped: set DERIVE_ERR_UI=1 on the pinned toolchain to run the compile-fail tests"
+        );
         return;
     }
     let cases = trybuild::TestCases::new();

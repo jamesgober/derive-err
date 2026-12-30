@@ -8,6 +8,7 @@
 
 <div align="center">
     <a href="https://crates.io/crates/derive-err"><img alt="Crates.io" src="https://img.shields.io/crates/v/derive-err"></a>
+    <a href="https://crates.io/crates/derive-err"><img alt="Downloads" src="https://img.shields.io/crates/d/derive-err?color=%230099ff"></a>
     <a href="https://docs.rs/derive-err"><img alt="docs.rs" src="https://img.shields.io/docsrs/derive-err"></a>
     <a href="https://github.com/jamesgober/derive-err/actions"><img alt="CI" src="https://github.com/jamesgober/derive-err/actions/workflows/ci.yml/badge.svg"></a>
     <a href="https://github.com/rust-lang/rfcs/blob/master/text/2495-min-rust-version.md"><img alt="MSRV" src="https://img.shields.io/badge/MSRV-1.81%2B-blue"></a>
@@ -31,7 +32,7 @@
         <strong>MSRV is 1.81+</strong> (Rust 2021 edition), the same as define-err.
     </p>
     <blockquote>
-        <strong>Status: early (<code>0.1.0</code>).</strong> thiserror parity, codes and metadata, and equivalence with <code>define_errors!</code> are in and tested. The attributes are in <a href="./docs/API.md"><code>docs/API.md</code></a>, the design in <a href="./dev/PLAN.md"><code>dev/PLAN.md</code></a>, and the schedule in <a href="./dev/ROADMAP.md"><code>dev/ROADMAP.md</code></a>.
+        <strong>Status: early (<code>0.1.1</code>).</strong> thiserror parity, codes and metadata, and equivalence with <code>define_errors!</code> are in and tested. The attributes are in <a href="./docs/API.md"><code>docs/API.md</code></a>, the design in <a href="./dev/PLAN.md"><code>dev/PLAN.md</code></a>, and the schedule in <a href="./dev/ROADMAP.md"><code>dev/ROADMAP.md</code></a>.
     </blockquote>
 </div>
 
@@ -48,7 +49,13 @@ define-err = "0.11"
 derive-err = "0.1"
 ```
 
-derive-err 0.1 works with define-err 0.11.
+Each derive-err line works with one define-err line, because the code it generates is written for that line:
+
+| derive-err | define-err |
+|---|---|
+| 0.1 | 0.11 |
+
+A build that pairs them otherwise stops with one error that names both versions.
 
 ## Quick start
 

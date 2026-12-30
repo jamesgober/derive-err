@@ -18,7 +18,7 @@ categories = ["rust-patterns", "no-std", "development-tools::procedural-macro-he
 repository    = "https://github.com/jamesgober/derive-err"
 documentation = "https://docs.rs/derive-err"
 authors = ["James Gober <me@jamesgober.com>"]
-include = ["src/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE-APACHE", "LICENSE-MIT"]
+exclude = [".github", "dev", "docs", "tests/ui", "tests/no_std", "REPS.md", "deny.toml", "clippy.toml"]
 
 [lib]
 name = "derive_err"
@@ -29,6 +29,6 @@ proc-macro = true
 [dependencies]
 
 [dev-dependencies]
-define-err = { path = "../define-err" }
+define-err = "0.11"
 thiserror = "2"
 trybuild = "1"

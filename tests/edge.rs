@@ -83,11 +83,24 @@ fn test_edge_shapes() {
     assert_eq!(WithDiscriminants::Five.to_string(), "five");
     assert_eq!(EmptyForms::Braces {}.to_string(), "braces");
     assert_eq!(EmptyForms::Parens().to_string(), "parens");
-    assert_eq!(Full::<2>([1, 2]).to_string(), "buffer of 2 bytes is full: [1, 2]");
-    assert_eq!(Bounded::Callback(|| 7).to_string(), "callback failed with 7");
+    assert_eq!(
+        Full::<2>([1, 2]).to_string(),
+        "buffer of 2 bytes is full: [1, 2]"
+    );
+    assert_eq!(
+        Bounded::Callback(|| 7).to_string(),
+        "callback failed with 7"
+    );
     assert_eq!(Nested::<u8>::Nested(None).to_string(), "nested None");
     assert_eq!(Attrs::Documented { value: 1 }.to_string(), "doc 1");
-    assert_eq!(Keywords::Raw { r#type: 1, r#match: 2 }.to_string(), "1 2");
+    assert_eq!(
+        Keywords::Raw {
+            r#type: 1,
+            r#match: 2
+        }
+        .to_string(),
+        "1 2"
+    );
     assert_eq!(OwnDisplay::A.to_string(), "own");
     assert_eq!(OwnDisplay::A.type_name(), "OwnDisplay::A");
     assert_eq!(Unit.code(), Some(Unit::UNIT));

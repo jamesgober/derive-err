@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to this project are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-30
+
+### Added
+
+- `#[derive(Error)]` on enums and structs: `Display` from `#[error("...")]` with field captures, `{0}`, format specs, and extra arguments with `.field` and `.0`; `#[error(transparent)]`; `#[error(fmt = path)]`.
+- `core::error::Error` with `source()` from `#[source]`, `#[from]`, or a field named `source`, and the identity probe in `description()`.
+- `From` for each `#[from]` field, filling a `#[location]` field with the caller's location.
+- `define_err::ErrorInfo` for every type.
+- Generic types and lifetimes, with the bounds each impl needs inferred.
+- Codes and metadata: `#[namespace]`, `#[docs]`, `#[retired]` on the type; `#[code]`, `#[category]`, `#[severity]`, `#[kinds]`, `#[public]`, `#[action]`, `#[retryable]`, `#[retry_after]` on variants; `#[location]` and `#[retry_after]` fields; code constants and `CATALOG`.
+- Compile errors at the attribute that caused them, one per mistake.
+- Tests: conformance with thiserror, equivalence with define-err's `define_errors!`, compile-fail cases, generated code under `#![no_implicit_prelude]` and `clippy::pedantic`, and a `no_std` build for embedded targets.
+
+Works with define-err 0.11.
+
+[Unreleased]: https://github.com/jamesgober/derive-err/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/jamesgober/derive-err/releases/tag/v0.1.0

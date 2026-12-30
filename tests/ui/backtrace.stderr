@@ -1,0 +1,5 @@
+error: `#[backtrace]` is not supported: `Error::provide` is not stable Rust; capture traces with a reporter instead
+ --> tests/ui/backtrace.rs:6:8
+  |
+6 |     A(#[backtrace] u8),
+  |        ^^^^^^^^^^^

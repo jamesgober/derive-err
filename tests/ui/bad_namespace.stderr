@@ -1,0 +1,5 @@
+error: a namespace must be 1 to 6 letters or digits, starting with a letter, for example "DB"
+ --> tests/ui/bad_namespace.rs:4:13
+  |
+4 | #[namespace("1DB")]
+  |             ^^^^^

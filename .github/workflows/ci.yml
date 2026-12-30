@@ -1,0 +1,108 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: "-D warnings"
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }} / ${{ matrix.rust }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - ubuntu-24.04-arm
+          - macos-latest
+          - macos-15-intel
+          - windows-latest
+          - windows-11-arm
+        rust: [stable, "1.81"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ matrix.rust }}
+          components: clippy, rustfmt
+      # Dev-dependencies (thiserror, trybuild) release versions that need a
+      # newer compiler than 1.81; resolve them against `rust-version` with a
+      # current Cargo, then build everything with 1.81.
+      - name: Resolve dependencies for the MSRV
+        if: matrix.rust == '1.81'
+        shell: bash
+        run: |
+          rustup toolchain install stable --profile minimal
+          cargo +stable generate-lockfile
+        env:
+          CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS: fallback
+      - uses: Swatinem/rust-cache@v2
+      - name: Format
+        run: cargo fmt --all -- --check
+      # Pedantic too: the tests derive errors, so this holds generated code to
+      # the strictest lints a user may turn on.
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings -W clippy::pedantic
+      - name: Test
+        run: cargo test
+      - name: Doc
+        run: cargo doc --no-deps
+        env:
+          RUSTDOCFLAGS: "-D warnings"
+
+  ui:
+    name: Compile-fail tests (1.101)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      # The expected compiler output in tests/ui is pinned to this toolchain;
+      # refresh it deliberately (TRYBUILD=overwrite) when the pin moves.
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.101"
+      - uses: Swatinem/rust-cache@v2
+      - name: Compile-fail tests
+        run: cargo test --test ui
+        env:
+          DERIVE_ERR_UI: "1"
+
+  no-std:
+    name: no_std (${{ matrix.target }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - thumbv7em-none-eabihf
+          - thumbv6m-none-eabi
+          - riscv32imac-unknown-none-elf
+          - wasm32-unknown-unknown
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+          workspaces: tests/no_std
+      - name: Build a no_std crate that derives errors
+        working-directory: tests/no_std
+        run: cargo build --target ${{ matrix.target }}
+
+  package:
+    name: Package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Package
+        run: cargo package

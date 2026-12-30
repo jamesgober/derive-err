@@ -1,0 +1,34 @@
+# =============================================================================
+#  R E P S   ·   derive-err
+# =============================================================================
+[package]
+name    = "derive-err"
+version = "0.1.0"
+
+# Minimum Supported Rust Version (MSRV): the same as define-err, whose
+# generated code needs `core::error::Error` (1.81).
+rust-version = "1.81"
+edition = "2021"
+
+license = "Apache-2.0 OR MIT"
+readme = "README.md"
+description = "#[derive(Error)] with thiserror's attributes, generating define-err's code: Display, source, From, plus optional stable error codes, severity, categories, kinds, and a code catalog. No syn, no dependencies."
+keywords = ["error", "error-handling", "derive", "error-codes", "thiserror"]
+categories = ["rust-patterns", "no-std", "development-tools::procedural-macro-helpers"]
+repository    = "https://github.com/jamesgober/derive-err"
+documentation = "https://docs.rs/derive-err"
+authors = ["James Gober <me@jamesgober.com>"]
+include = ["src/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE-APACHE", "LICENSE-MIT"]
+
+[lib]
+name = "derive_err"
+path = "src/lib.rs"
+proc-macro = true
+
+# No dependencies: the macro uses `proc_macro` only (dev/PLAN.md, D-001).
+[dependencies]
+
+[dev-dependencies]
+define-err = { path = "../define-err" }
+thiserror = "2"
+trybuild = "1"

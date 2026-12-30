@@ -1,0 +1,5 @@
+error: replacement must be another code defined on this type
+ --> tests/ui/replacement_unknown.rs:7:69
+  |
+7 |     #[code(1, help = "Fix it.", deprecated = "1.0.0", replacement = 2)]
+  |                                                                     ^

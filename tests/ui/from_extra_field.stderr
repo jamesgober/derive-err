@@ -1,0 +1,5 @@
+error: #[from] needs a variant whose only other field is an optional #[location]
+ --> tests/ui/from_extra_field.rs:6:5
+  |
+6 |     A(#[from] std::io::Error, u8),
+  |     ^

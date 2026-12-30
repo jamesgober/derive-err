@@ -1,0 +1,5 @@
+error[E0599]: no variant, associated function, or constant named `Nope` found for enum `Category` in the current scope
+ --> tests/ui/unknown_category.rs:6:16
+  |
+6 |     #[category(Nope)]
+  |                ^^^^ variant, associated function, or constant not found in `Category`

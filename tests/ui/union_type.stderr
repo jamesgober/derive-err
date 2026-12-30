@@ -1,0 +1,5 @@
+error: derive(Error) does not support unions; use an enum or a struct
+ --> tests/ui/union_type.rs:4:5
+  |
+4 | pub union U {
+  |     ^^^^^

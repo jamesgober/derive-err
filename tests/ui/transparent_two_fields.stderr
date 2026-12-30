@@ -1,0 +1,5 @@
+error: #[error(transparent)] requires exactly one field
+ --> tests/ui/transparent_two_fields.rs:6:5
+  |
+6 |     A(std::io::Error, u8),
+  |     ^

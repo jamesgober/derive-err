@@ -1,0 +1,5 @@
+error: metadata attributes go on the enum's variants
+ --> tests/ui/metadata_on_enum.rs:4:2
+  |
+4 | #[category(Internal)]
+  |  ^^^^^^^^^^^^^^^^^^^^

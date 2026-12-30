@@ -1,0 +1,5 @@
+error: a variant has both `#[retry_after(...)]` and a `#[retry_after]` field; keep one
+ --> tests/ui/retry_after_both.rs:7:5
+  |
+7 |     A(#[retry_after] std::time::Duration),
+  |     ^

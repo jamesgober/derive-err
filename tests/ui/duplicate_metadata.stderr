@@ -1,0 +1,5 @@
+error: `#[category]` is written twice on one variant
+ --> tests/ui/duplicate_metadata.rs:7:6
+  |
+7 |     #[category(Unknown)]
+  |      ^^^^^^^^^^^^^^^^^^^

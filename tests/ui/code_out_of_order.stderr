@@ -1,0 +1,5 @@
+error: write `#[code(n, name = NAME, help = "...", title = "...", deprecated = "since", replacement = n)]` in this order; only the number and `help` are required
+ --> tests/ui/code_out_of_order.rs:7:33
+  |
+7 |     #[code(1, help = "Fix it.", name = A)]
+  |                                 ^^^^

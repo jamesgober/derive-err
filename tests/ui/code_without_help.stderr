@@ -1,0 +1,5 @@
+error: `#[code]` needs `help = "..."`: every code ships with its explanation
+ --> tests/ui/code_without_help.rs:7:6
+  |
+7 |     #[code(1)]
+  |      ^^^^^^^^^

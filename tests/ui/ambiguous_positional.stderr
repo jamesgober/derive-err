@@ -1,0 +1,5 @@
+error: ambiguous reference to positional arguments by number in a tuple variant; change this to a named argument
+ --> tests/ui/ambiguous_positional.rs:5:23
+  |
+5 |     #[error("{0} {}", 1)]
+  |                       ^

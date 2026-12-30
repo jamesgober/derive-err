@@ -1,0 +1,5 @@
+error: a variant has more than one source field (`#[source]` or `#[from]`)
+ --> tests/ui/two_sources.rs:6:5
+  |
+6 |     A(#[source] std::io::Error, #[source] std::fmt::Error),
+  |     ^

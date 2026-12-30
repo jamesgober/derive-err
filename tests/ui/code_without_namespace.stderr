@@ -1,0 +1,5 @@
+error: `#[code]` needs `#[namespace("...")]` on the type
+ --> tests/ui/code_without_namespace.rs:6:6
+  |
+6 |     #[code(1, help = "Fix it.")]
+  |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^

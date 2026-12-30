@@ -1,0 +1,5 @@
+error: the docs template needs {code}, {namespace}, or {number}
+ --> tests/ui/docs_without_placeholder.rs:5:8
+  |
+5 | #[docs("https://example.com")]
+  |        ^^^^^^^^^^^^^^^^^^^^^

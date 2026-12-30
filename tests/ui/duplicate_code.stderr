@@ -1,0 +1,11 @@
+error: duplicate code number 1 in namespace DB
+  --> tests/ui/duplicate_code.rs:11:6
+   |
+11 |     #[code(1, help = "Fix it.")]
+   |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: duplicate code number 3 in namespace DB
+ --> tests/ui/duplicate_code.rs:5:11
+  |
+5 | #[retired(3)]
+  |           ^

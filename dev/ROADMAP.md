@@ -13,9 +13,14 @@
 - [x] Compile errors at the attribute that caused them, with trybuild cases (FR-8).
 - [x] Conformance with thiserror (FR-4) and equivalence with `define_errors!` (FR-5).
 - [x] No-prelude, pedantic, and `no_std` checks (FR-9).
-- [ ] CI on Linux, macOS, Windows, x86_64 and aarch64, stable and 1.81; first publish.
+- [x] CI on Linux, macOS, Windows, x86_64 and aarch64, stable and 1.81; first publish.
 
-## 0.2.0 - hardening
+## 0.2.0 - define-err 0.12 (D-012)
+
+- [x] `with_public` only for a written `#[public]`; `has_own_public` equal to `define_errors!` entry by entry.
+- [x] The pairing guard through define-err's marker; `{ptr:p}` tested beside thiserror.
+
+## 0.3.0 - hardening
 
 - [ ] Fuzz the parser; no panic for any token stream (NFR-5).
 - [ ] The remaining edge cases of PLAN 12 (empty enums, discriminants, const generics, where clauses with `->`, 10,000 variants).

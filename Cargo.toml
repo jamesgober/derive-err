@@ -3,7 +3,7 @@
 # =============================================================================
 [package]
 name    = "derive-err"
-version = "0.1.1"
+version = "0.2.0"
 
 # Minimum Supported Rust Version (MSRV): the same as define-err, whose
 # generated code needs `core::error::Error` (1.81).
@@ -29,6 +29,6 @@ proc-macro = true
 [dependencies]
 
 [dev-dependencies]
-define-err = "0.11"
+define-err = "0.12"
 thiserror = "2"
 trybuild = "1"

@@ -7,8 +7,8 @@
 //!
 //! ```toml
 //! [dependencies]
-//! define-err = "0.11"
-//! derive-err = "0.1"
+//! define-err = "0.12"
+//! derive-err = "0.2"
 //! ```
 //!
 //! ```
@@ -45,7 +45,6 @@ mod fmt;
 mod lit;
 mod model;
 mod out;
-mod pair;
 mod parse;
 
 use proc_macro::TokenStream;
@@ -80,9 +79,6 @@ struct ReadmeDoctests;
     )
 )]
 pub fn derive_error(input: TokenStream) -> TokenStream {
-    if let Some(message) = pair::check() {
-        return out::compile_error(proc_macro::Span::call_site(), &message);
-    }
     let item = match parse::item(input) {
         Ok(item) => item,
         Err((span, message)) => return out::compile_error(span, &message),

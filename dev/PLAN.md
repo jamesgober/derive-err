@@ -16,14 +16,14 @@ It is not a second error library. Every type, trait, and table it uses is define
 |---|---|
 | Uses | `proc_macro` only, at compile time. Generated code names `::define_err` and nothing else, so the user's crate depends on define-err directly. |
 | Used by | crates migrating from thiserror, and crates that prefer attributes or need what `define_errors!` cannot parse: generic types, lifetimes, `{0}` placeholders, messages computed by a function |
-| Pairs with | define-err `>=0.11, <0.12` for the 0.x series; one define-err minor line per derive-err minor line (GENERATED-CODE.md, "Versioning rule") |
+| Pairs with | define-err `>=0.12, <0.13` for derive-err 0.2 (0.11 for 0.1); one define-err minor line per derive-err minor line (GENERATED-CODE.md, "Versioning rule") |
 
 The user writes both dependencies:
 
 ```toml
 [dependencies]
-define-err = "0.11"
-derive-err = "0.1"
+define-err = "0.12"
+derive-err = "0.2"
 ```
 
 define-err cannot re-export the derive: it has no dependencies in any feature mode (define-err NFR-1), and a proc-macro crate cannot export anything but macros.
@@ -247,3 +247,4 @@ define-err's `docs/GENERATED-CODE.md` and `docs/API.md`; thiserror 2.0.27's attr
 | D-009 | 2026-12-30 | 0.1.0 ships codes and metadata, not only thiserror parity; the roadmap's 0.1 and 0.2 are one release. | Both were built and tested together, and the equivalence suite needs the metadata. |
 | D-010 | 2026-12-30 | The compile-fail snapshots are pinned to Rust 1.101 and run in their own CI job with `DERIVE_ERR_UI=1`. | rustc's wording changes between releases; define-err does the same. |
 | D-011 | 2026-12-30 | 0.1.1 refuses a define-err line other than 0.11 by reading the build's `Cargo.lock` (the nearest above `CARGO_MANIFEST_DIR`), with a compile error that names both versions; no lock, no check. From derive-err 0.2 the check is define-err 0.12's marker, named by the generated code, and the lock is not read. | define-err 0.11 has no item generated code could name for the purpose, and the alternative, a real dependency on define-err, compiles define-err again for the host and leaves 0.1.0 as a resolve fallback. Reading the lock costs one file read per derive. A lock packaged inside a published dependency describes a build of that dependency with the same pairing, so it cannot refuse a correct build. |
+| D-012 | 2026-12-30 | 0.2.0 pairs with define-err 0.12: the output names define-err's marker `__private::DERIVE_ERR_NEEDS_DEFINE_ERR_0_12` once per derive, and the 0.1.1 lock check is removed (D-011). Catalog entries call `with_public` only for a written `#[public]`, following define-err D-110. | The marker makes the guard part of the generated code, with no file read and no state outside the token stream; with any line that lacks it, the build stops with one E0425 whose name says what is needed (checked against define-err 0.11). The equivalence suite compares `has_own_public` entry by entry with `define_errors!`. |

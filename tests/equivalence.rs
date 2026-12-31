@@ -194,6 +194,20 @@ fn test_constants_and_catalog_match_define_errors() {
     assert_eq!(M::OLD_QUOTA, D::OLD_QUOTA);
     assert_eq!(format!("{:?}", M::CATALOG), format!("{:?}", D::CATALOG));
     assert_eq!(D::CATALOG.len(), 7);
+    // Only a written `#[public]` is the owner's text, on both sides.
+    let own: Vec<(u32, bool)> = D::CATALOG
+        .iter()
+        .map(|e| (e.code.number(), e.has_own_public()))
+        .collect();
+    let theirs: Vec<(u32, bool)> = M::CATALOG
+        .iter()
+        .map(|e| (e.code.number(), e.has_own_public()))
+        .collect();
+    assert_eq!(own, theirs);
+    assert_eq!(own.iter().filter(|(_, marked)| *marked).count(), 1);
+    assert!(D::CATALOG
+        .iter()
+        .any(|e| e.code == D::TIMEOUT && e.has_own_public()));
 }
 
 mod plain_macro {

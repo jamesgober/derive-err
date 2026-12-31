@@ -32,7 +32,7 @@
         <strong>MSRV is 1.81+</strong> (Rust 2021 edition), the same as define-err.
     </p>
     <blockquote>
-        <strong>Status: early (<code>0.1.1</code>).</strong> thiserror parity, codes and metadata, and equivalence with <code>define_errors!</code> are in and tested. The attributes are in <a href="./docs/API.md"><code>docs/API.md</code></a>, the design in <a href="./dev/PLAN.md"><code>dev/PLAN.md</code></a>, and the schedule in <a href="./dev/ROADMAP.md"><code>dev/ROADMAP.md</code></a>.
+        <strong>Status: early (<code>0.2.0</code>).</strong> thiserror parity, codes and metadata, and equivalence with <code>define_errors!</code> are in and tested. The attributes are in <a href="./docs/API.md"><code>docs/API.md</code></a>, the design in <a href="./dev/PLAN.md"><code>dev/PLAN.md</code></a>, and the schedule in <a href="./dev/ROADMAP.md"><code>dev/ROADMAP.md</code></a>.
     </blockquote>
 </div>
 
@@ -45,17 +45,18 @@ Generated code calls define-err, so a crate that derives depends on both:
 
 ```toml
 [dependencies]
-define-err = "0.11"
-derive-err = "0.1"
+define-err = "0.12"
+derive-err = "0.2"
 ```
 
 Each derive-err line works with one define-err line, because the code it generates is written for that line:
 
 | derive-err | define-err |
 |---|---|
+| 0.2 | 0.12 |
 | 0.1 | 0.11 |
 
-A build that pairs them otherwise stops with one error that names both versions.
+A build that pairs them otherwise stops with one compile error that says which define-err line it needs.
 
 ## Quick start
 

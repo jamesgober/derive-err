@@ -266,3 +266,34 @@ mod fmt_path {
         same(&ours::E::Pair(1, 2), &theirs::E::Pair(1, 2));
     }
 }
+
+mod pointers {
+    static BYTE: u8 = 7;
+
+    both! {
+        #[derive(Debug, Error)]
+        pub enum E {
+            #[error("[{ptr:p}] [{ptr:?}] [{ptr:>24p}]")]
+            Raw { ptr: *const u8 },
+            #[error("[{0:p}]")]
+            Reference(&'static u8),
+        }
+    }
+
+    #[test]
+    fn test_pointer_flags_match_thiserror() {
+        let p: *const u8 = &BYTE;
+        assert_eq!(
+            ours::E::Raw { ptr: p }.to_string(),
+            theirs::E::Raw { ptr: p }.to_string()
+        );
+        assert_eq!(
+            ours::E::Raw { ptr: p }.to_string(),
+            format!("[{p:p}] [{p:?}] [{p:>24p}]")
+        );
+        assert_eq!(
+            ours::E::Reference(&BYTE).to_string(),
+            theirs::E::Reference(&BYTE).to_string()
+        );
+    }
+}

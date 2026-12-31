@@ -4,6 +4,25 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-30
+
+Works with define-err 0.12.
+
+### Changed
+
+- A catalog entry marks its public text as the owner's
+  (`CodeInfo::has_own_public`) only for a written `#[public("...")]`; the
+  category's default text is never marked, as with `define_errors!`.
+- A wrong pairing is caught by define-err's marker: the generated code names
+  `define_err::__private::DERIVE_ERR_NEEDS_DEFINE_ERR_0_12`, so a build with
+  another define-err line stops with one error that says what it needs. The
+  `Cargo.lock` check of 0.1.1 is gone.
+
+### Added
+
+- Pointer formatting (`{ptr:p}`) is tested beside thiserror, and
+  `has_own_public` beside `define_errors!`.
+
 ## [0.1.1] - 2026-12-30
 
 ### Added
@@ -27,6 +46,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 Works with define-err 0.11.
 
-[Unreleased]: https://github.com/jamesgober/derive-err/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/jamesgober/derive-err/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/jamesgober/derive-err/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/jamesgober/derive-err/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/jamesgober/derive-err/releases/tag/v0.1.0

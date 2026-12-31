@@ -14,7 +14,7 @@
 </div>
 <br>
 
-Version 0.1.1. One item: `#[derive(Error)]`. This file lists every attribute it reads and what it generates. The generated items are define-err's, specified in define-err's [`docs/GENERATED-CODE.md`](https://github.com/jamesgober/define-err/blob/main/docs/GENERATED-CODE.md); the types they use (`Code`, `Category`, `Severity`, `Kinds`, `Action`, `CodeInfo`, `ErrorInfo`, `Location`) are documented on [docs.rs/define-err](https://docs.rs/define-err).
+Version 0.2.0. One item: `#[derive(Error)]`. This file lists every attribute it reads and what it generates. The generated items are define-err's, specified in define-err's [`docs/GENERATED-CODE.md`](https://github.com/jamesgober/define-err/blob/main/docs/GENERATED-CODE.md); the types they use (`Code`, `Category`, `Severity`, `Kinds`, `Action`, `CodeInfo`, `ErrorInfo`, `Location`) are documented on [docs.rs/define-err](https://docs.rs/define-err).
 
 <sub>Copyright &copy; 2026 <strong>James Gober</strong>.</sub>
 
@@ -38,17 +38,18 @@ Version 0.1.1. One item: `#[derive(Error)]`. This file lists every attribute it 
 
 ```toml
 [dependencies]
-define-err = "0.11"
-derive-err = "0.1"
+define-err = "0.12"
+derive-err = "0.2"
 ```
 
 Generated code names `::define_err`, so the deriving crate depends on define-err itself. Each derive-err minor version works with one define-err minor version:
 
 | derive-err | define-err |
 |---|---|
+| 0.2 | 0.12 |
 | 0.1 | 0.11 |
 
-A build that pairs derive-err 0.1 with another define-err line stops with a compile error at the derive that names both versions. derive-err 0.1 finds the version in the build's `Cargo.lock`, the nearest one above the crate being compiled; with no lock, nothing is checked.
+A build that pairs a derive-err line with another define-err line stops with one compile error at the derive. derive-err 0.2's output names `::define_err::__private::DERIVE_ERR_NEEDS_DEFINE_ERR_0_12`, which only a define-err line that accepts that output has, so the error's own words say what is needed. derive-err 0.1 read the version from the build's `Cargo.lock` instead.
 
 ## What the derive generates
 

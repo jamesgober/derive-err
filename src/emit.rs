@@ -38,6 +38,11 @@ pub(crate) fn emit(m: &Model) -> Result<TokenStream> {
     };
     let cx = Ctx { m, plain, ns };
     let mut o = Out::new();
+    // The define-err line this output is written for: with any line that
+    // lacks the marker, the one error names it.
+    o.s(&format!(
+        "const _: () = {DE}::__private::DERIVE_ERR_NEEDS_DEFINE_ERR_0_12;"
+    ));
     if m.has_display {
         display(&cx, &mut o)?;
     }
@@ -590,7 +595,13 @@ fn entry(cx: &Ctx, o: &mut Out, v: &VariantInfo) {
     o.s(".with_severity").paren(|o| severity(o, v));
     o.s(".with_kinds").paren(|o| kinds(o, v));
     o.s(".with_action").paren(|o| action(o, v));
-    o.s(".with_public").paren(|o| public(o, v));
+    // Only a written `#[public]` marks the text as the owner's
+    // (`CodeInfo::has_own_public`); `with_category` already set the default.
+    if let Some(text) = &v.meta.public {
+        o.s(".with_public").paren(|o| {
+            o.tree(TokenTree::Literal(text.clone()));
+        });
+    }
     o.s(".with_type_name").paren(|o| type_name(cx, o, v));
     if let Some(docs) = &cx.m.header.docs {
         o.s(".with_docs").paren(|o| {

@@ -4,6 +4,14 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-30
+
+### Added
+
+- A build that pairs derive-err 0.1 with a define-err line other than 0.11 stops with one compile error that names both versions, read from the build's `Cargo.lock`.
+- The README states which define-err line each derive-err line works with.
+- CI runs `cargo audit` and `cargo deny check`.
+
 ## [0.1.0] - 2026-12-30
 
 ### Added
@@ -19,5 +27,6 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 Works with define-err 0.11.
 
-[Unreleased]: https://github.com/jamesgober/derive-err/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/jamesgober/derive-err/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/jamesgober/derive-err/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/jamesgober/derive-err/releases/tag/v0.1.0
